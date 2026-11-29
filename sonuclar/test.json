@@ -1,0 +1,31 @@
+{
+  "test_auroc": 0.9957,
+  "esik_0.5": {
+    "dogruluk": 0.9615,
+    "duyarlilik": 0.9872,
+    "ozgulluk": 0.9188,
+    "yanlis_alarm": 19,
+    "kacan": 5
+  },
+  "esik_dogrulama": {
+    "dogruluk": 0.9551,
+    "duyarlilik": 0.9974,
+    "ozgulluk": 0.8846,
+    "yanlis_alarm": 27,
+    "kacan": 1
+  },
+  "secilen_esik": 0.2529,
+  "sicaklik": 1.297,
+  "ece_ham": 0.0293,
+  "ece_sicaklik": 0.0234,
+  "dogrulama_auroc": 0.9991,
+  "dogrulama_esik_0.5": {
+    "dogruluk": 0.9809,
+    "duyarlilik": 0.9794,
+    "ozgulluk": 0.9852,
+    "yanlis_alarm": 2,
+    "kacan": 8
+  },
+  "test": 624,
+  "test_zaturre": 390
+}

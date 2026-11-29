@@ -1,0 +1,83 @@
+{
+  "gecmis": [
+    {
+      "epoch": 1,
+      "egitim_kayip": 0.2318,
+      "dogrulama_kayip": 0.1186,
+      "dogrulama_auroc": 0.9945
+    },
+    {
+      "epoch": 2,
+      "egitim_kayip": 0.0887,
+      "dogrulama_kayip": 0.0606,
+      "dogrulama_auroc": 0.9962
+    },
+    {
+      "epoch": 3,
+      "egitim_kayip": 0.0666,
+      "dogrulama_kayip": 0.071,
+      "dogrulama_auroc": 0.997
+    },
+    {
+      "epoch": 4,
+      "egitim_kayip": 0.0603,
+      "dogrulama_kayip": 0.3711,
+      "dogrulama_auroc": 0.9951
+    },
+    {
+      "epoch": 5,
+      "egitim_kayip": 0.0427,
+      "dogrulama_kayip": 0.0702,
+      "dogrulama_auroc": 0.9969
+    },
+    {
+      "epoch": 6,
+      "egitim_kayip": 0.0334,
+      "dogrulama_kayip": 0.1242,
+      "dogrulama_auroc": 0.9978
+    },
+    {
+      "epoch": 7,
+      "egitim_kayip": 0.0263,
+      "dogrulama_kayip": 0.0803,
+      "dogrulama_auroc": 0.9979
+    },
+    {
+      "epoch": 8,
+      "egitim_kayip": 0.0254,
+      "dogrulama_kayip": 0.0466,
+      "dogrulama_auroc": 0.9989
+    },
+    {
+      "epoch": 9,
+      "egitim_kayip": 0.0148,
+      "dogrulama_kayip": 0.0534,
+      "dogrulama_auroc": 0.9988
+    },
+    {
+      "epoch": 10,
+      "egitim_kayip": 0.0093,
+      "dogrulama_kayip": 0.0513,
+      "dogrulama_auroc": 0.9991
+    },
+    {
+      "epoch": 11,
+      "egitim_kayip": 0.0061,
+      "dogrulama_kayip": 0.0458,
+      "dogrulama_auroc": 0.9991
+    },
+    {
+      "epoch": 12,
+      "egitim_kayip": 0.0044,
+      "dogrulama_kayip": 0.0553,
+      "dogrulama_auroc": 0.9991
+    }
+  ],
+  "en_iyi_epoch": 11,
+  "egitim_dk": 4.1,
+  "epoch": 12,
+  "batch": 32,
+  "lr": 0.0003,
+  "seed": 0,
+  "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}
