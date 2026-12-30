@@ -56,15 +56,15 @@ Test setinde (624 görüntü, 390 zatürre), seed 0:
 
 ## Çıkardığım sonuçlar
 
-- **Doğrulama ile test arasında belirgin bir fark var.** Doğrulamada 0,5 eşikte özgüllük %98,5, testte %91,9. Test setinin zatürre oranı da farklı (%62,5 ve %74,2). Doğrulama seti eğitimle aynı havuzdan, test seti ayrı toplanmış. Bu yüzden doğrulamaya bakıp "%98 doğru" demek yanıltıcı olurdu.
+- **Doğrulama ile test arasında belirgin bir fark var.** Doğrulamada 0,5 eşikte özgüllük %98,5, testte %91,9. Test setinin zatürre oranı da farklı (%62,5 ve %74,2). Doğrulama seti eğitimle aynı havuzdan, test seti ise kaynakta ayrı verilmiş. Bu yüzden doğrulamaya bakıp "%98 doğru" demek yanıltıcı olurdu.
 - **Hatalar neredeyse hep aynı yönde: sağlıklı çocuğa zatürre demek.** Seçilen eşikte 390 zatürreden sadece 1'i kaçıyor, ama 234 normal görüntünün 27'si yanlış alarm. Tarama amaçlı bir araç için bu tercih edilen yön, ama yanlış alarm oranı %11,5 hâlâ yüksek.
 - **Seed değişince sonuç birkaç puan oynuyor.** Seed 1'de doğrulama kaybı 3. epoch'ta en düşük çıktı, model erken seçildi ve özgüllük 3,4 puan düştü. Eşik de 0,25'ten 0,62'ye kaydı. Tek bir çalıştırmanın sonucunu kesin bir rakam gibi raporlamamak gerektiğini burada açıkça gördüm.
 - **Sıcaklık ölçekleme her zaman işe yaramıyor.** Seed 0'da ECE'yi 0,029'dan 0,023'e indirdi. Seed 1'de ise biraz kötüleştirdi (0,037 → 0,039), çünkü sıcaklığı doğrulama setinde öğreniyor ve doğrulama ile test dağılımı farklı.
-- **Grad-CAM görselindeki örneklerde model yanlış alarmlarda da akciğer ve kalp bölgesine bakıyor.** Ama bu haritalar kaba (7x7'den büyütülüyor). Modelin doğru nedenle karar verdiğini kanıtlamıyor, sadece görüntü dışındaki yazı ya da işaretlere bakmadığını gösteriyor. Normal tahminlerde zatürre skoru sıfıra çok yakın olduğu için harita boş çıkıyor.
+- **Grad-CAM görselindeki örneklerde model yanlış alarmlarda da akciğer ve kalp bölgesine bakıyor.** Ama bu haritalar kaba (7x7'den büyütülüyor). Modelin doğru nedenle karar verdiğini kanıtlamıyor. Doğru normal örneklerde harita boş, çünkü Grad-CAM sadece zatürre skorunu artıran bölgeleri gösteriyor (ReLU) ve bu iki görüntüde öyle bir bölge yok.
 
 ## Sınırlar
 
-- Veri setinde hasta numarası yok. Bu yüzden aynı hastanın birden fazla görüntüsünün eğitim ve doğrulamaya dağılıp dağılmadığını kontrol edemedim. Test seti ayrı toplandığı için asıl rakam olarak test sonuçlarını veriyorum.
+- Veri setinde hasta numarası yok. Bu yüzden aynı hastanın birden fazla görüntüsünün eğitim ve doğrulamaya dağılıp dağılmadığını kontrol edemedim. Test seti kaynakta ayrı verildiği için asıl rakam olarak test sonuçlarını veriyorum.
 - Bu bir tanı aracı değil, bir eğitim ve deney projesi.
 
 ## Dosyalar
@@ -80,7 +80,10 @@ Test setinde (624 görüntü, 390 zatürre), seed 0:
 
 ## Çalıştırma
 
+Eğitim ve değerlendirme NVIDIA ekran kartı istiyor. Windows'ta normal kurulum PyTorch'un işlemci sürümünü getirdiği için önce CUDA sürümünü kurmak gerekiyor.
+
 ```
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 # pneumoniamnist_224.npz dosyasini https://zenodo.org/records/10519652 adresinden data/ klasorune indir
 python egitim.py
